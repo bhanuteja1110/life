@@ -38,8 +38,8 @@
   --shadow-sheet: 0 12px 40px rgba(0, 0, 0, 0.14);
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", var(--font-geist), sans-serif;
-  --font-numeric: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  --font-numeric: var(--font-ui);
 
   color-scheme: light;
 }

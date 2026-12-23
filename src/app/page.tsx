@@ -160,12 +160,14 @@ export default function TodayPage() {
   return (
     <div className="animate-page-enter space-y-6 py-4">
       {/* Header */}
-      <header className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
+      <header className="flex items-start justify-between gap-2.5">
+        <div className="min-w-0 flex-1">
           <p className="caption-1 text-[var(--text-secondary)]">{formatDateLong(todayKey)}</p>
-          <h1 className="heading-5 mt-0.5 truncate text-[var(--text-primary)]">{greeting}</h1>
+          <h1 className="heading-5 mt-0.5 line-clamp-2 break-words text-[var(--text-primary)] max-[359px]:text-xl max-[359px]:leading-7">
+            {greeting}
+          </h1>
         </div>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 min-[360px]:gap-2">
           <Link
             href="/insights?tab=calendar"
             aria-label="Open calendar history"
@@ -184,13 +186,15 @@ export default function TodayPage() {
       </header>
 
       {/* Daily Progress Card */}
-      <section aria-label="Today's progress" className="surface-card rounded-3xl p-5">
-        <div className="flex items-center justify-between gap-4">
+      <section aria-label="Today's progress" className="surface-card rounded-3xl p-4 min-[375px]:p-5">
+        <div className="flex items-center justify-between gap-3 min-[375px]:gap-4">
           <div className="min-w-0 flex-1">
             <p className="caption-3 uppercase tracking-wider text-[var(--text-tertiary)]">
               Today&apos;s progress
             </p>
-            <h2 className="heading-6 mt-1 text-[var(--text-primary)]">{progressText}</h2>
+            <h2 className="heading-6 mt-1 text-[var(--text-primary)] max-[359px]:text-lg max-[359px]:leading-6">
+              {progressText}
+            </h2>
             <p className="body-6 mt-1 text-[var(--text-secondary)]">
               {summary.totalPlannedItems === 0
                 ? "Add routines or tasks below to structure your day."
@@ -200,17 +204,17 @@ export default function TodayPage() {
             </p>
 
             {summary.totalPlannedItems > 0 ? (
-              <div className="mt-4 flex flex-wrap gap-2">
-                <span className="caption-4 font-numeric rounded-full bg-[var(--bg-surface-subtle)] px-3 py-1 text-[var(--text-secondary)]">
+              <div className="mt-3 flex flex-wrap gap-1.5 min-[375px]:mt-4 min-[375px]:gap-2">
+                <span className="caption-4 font-numeric whitespace-nowrap rounded-full bg-[var(--bg-surface-subtle)] px-2.5 py-0.5 text-[var(--text-secondary)] min-[375px]:px-3 min-[375px]:py-1">
                   Routines {summary.completedRoutines}/{summary.activePlannedRoutines}
                 </span>
                 {summary.tasks.length > 0 ? (
-                  <span className="caption-4 font-numeric rounded-full bg-[var(--bg-surface-subtle)] px-3 py-1 text-[var(--text-secondary)]">
+                  <span className="caption-4 font-numeric whitespace-nowrap rounded-full bg-[var(--bg-surface-subtle)] px-2.5 py-0.5 text-[var(--text-secondary)] min-[375px]:px-3 min-[375px]:py-1">
                     Tasks {summary.completedTasks}/{summary.tasks.length}
                   </span>
                 ) : null}
                 {summary.skippedRoutines > 0 ? (
-                  <span className="caption-4 font-numeric rounded-full bg-[var(--bg-surface-subtle)] px-3 py-1 text-[var(--text-tertiary)]">
+                  <span className="caption-4 font-numeric whitespace-nowrap rounded-full bg-[var(--bg-surface-subtle)] px-2.5 py-0.5 text-[var(--text-tertiary)] min-[375px]:px-3 min-[375px]:py-1">
                     Skipped {summary.skippedRoutines}
                   </span>
                 ) : null}
@@ -218,39 +222,42 @@ export default function TodayPage() {
             ) : null}
           </div>
 
-          <ProgressRing
-            value={summary.overallCompletionPercent}
-            size={92}
-            strokeWidth={8}
-            color={
-              summary.overallCompletionPercent === 100 && summary.totalPlannedItems > 0
-                ? "var(--activity)"
-                : "var(--accent)"
-            }
-          >
-            <span className="title-2 font-numeric font-semibold text-[var(--text-primary)]">
-              {summary.overallCompletionPercent}%
-            </span>
-          </ProgressRing>
+          <div className="shrink-0">
+            <ProgressRing
+              value={summary.overallCompletionPercent}
+              size={84}
+              strokeWidth={8}
+              className="min-[375px]:scale-105"
+              color={
+                summary.overallCompletionPercent === 100 && summary.totalPlannedItems > 0
+                  ? "var(--activity)"
+                  : "var(--accent)"
+              }
+            >
+              <span className="title-3 font-numeric font-semibold text-[var(--text-primary)]">
+                {summary.overallCompletionPercent}%
+              </span>
+            </ProgressRing>
+          </div>
         </div>
       </section>
 
       {/* Compact Health Glance Row */}
-      <section aria-label="Daily health summary" className="grid grid-cols-2 gap-3">
+      <section aria-label="Daily health summary" className="grid grid-cols-2 gap-2.5 min-[375px]:gap-3">
         {/* Water quick tile */}
         <Link
           href="/activity?tab=water"
-          className="surface-card transition-surface flex flex-col justify-between rounded-2xl p-4 hover:bg-[var(--bg-surface-subtle)] active:scale-[0.98]"
+          className="surface-card transition-surface flex min-w-0 flex-col justify-between rounded-2xl p-3 hover:bg-[var(--bg-surface-subtle)] active:scale-[0.98] min-[375px]:p-4"
         >
-          <div className="flex items-center justify-between gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--water-soft)] text-[var(--water)]">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--water-soft)] text-[var(--water)]">
               <Droplets size={16} strokeWidth={1.75} />
             </span>
             <button
               type="button"
               onClick={handleQuickAddWater}
               aria-label="Add 250 ml water"
-              className="button-xsm font-numeric transition-surface rounded-full bg-[var(--water-soft)] px-2.5 py-1 text-[var(--water)] hover:opacity-85 active:scale-[0.95]"
+              className="button-xsm font-numeric transition-surface shrink-0 whitespace-nowrap rounded-full bg-[var(--water-soft)] px-2 py-1 text-[var(--water)] hover:opacity-85 active:scale-[0.95] min-[375px]:px-2.5"
             >
               +250 ml
             </button>
@@ -269,7 +276,7 @@ export default function TodayPage() {
         {/* Activity tile */}
         <Link
           href="/activity?tab=fitness"
-          className="surface-card transition-surface flex flex-col justify-between rounded-2xl p-4 hover:bg-[var(--bg-surface-subtle)] active:scale-[0.98]"
+          className="surface-card transition-surface flex min-w-0 flex-col justify-between rounded-2xl p-3 hover:bg-[var(--bg-surface-subtle)] active:scale-[0.98] min-[375px]:p-4"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--activity-soft)] text-[var(--activity)]">
@@ -291,7 +298,7 @@ export default function TodayPage() {
         {/* Meditation tile */}
         <Link
           href="/activity?tab=meditation"
-          className="surface-card transition-surface flex flex-col justify-between rounded-2xl p-4 hover:bg-[var(--bg-surface-subtle)] active:scale-[0.98]"
+          className="surface-card transition-surface flex min-w-0 flex-col justify-between rounded-2xl p-3 hover:bg-[var(--bg-surface-subtle)] active:scale-[0.98] min-[375px]:p-4"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--meditation-soft)] text-[var(--meditation)]">
@@ -313,7 +320,7 @@ export default function TodayPage() {
         {/* Sleep tile */}
         <Link
           href="/activity?tab=sleep"
-          className="surface-card transition-surface flex flex-col justify-between rounded-2xl p-4 hover:bg-[var(--bg-surface-subtle)] active:scale-[0.98]"
+          className="surface-card transition-surface flex min-w-0 flex-col justify-between rounded-2xl p-3 hover:bg-[var(--bg-surface-subtle)] active:scale-[0.98] min-[375px]:p-4"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--sleep-soft)] text-[var(--sleep)]">
@@ -334,17 +341,17 @@ export default function TodayPage() {
 
       {/* Today's Schedule */}
       <section aria-label="Today's schedule" className="space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="min-w-0">
             <h2 className="title-2 text-[var(--text-primary)]">Today&apos;s schedule</h2>
             <p className="caption-4 text-[var(--text-secondary)]">
               Chronological routines planned for today
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 min-[360px]:gap-2">
             <Link
               href="/habits?tab=routine"
-              className="button-xsm transition-surface inline-flex min-h-[34px] items-center gap-1 rounded-full bg-[var(--bg-surface-subtle)] px-3 py-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              className="button-xsm transition-surface inline-flex min-h-[34px] shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-[var(--bg-surface-subtle)] px-2.5 py-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] min-[360px]:px-3"
             >
               <SlidersHorizontal size={13} strokeWidth={1.75} />
               <span>Builder</span>
@@ -355,7 +362,7 @@ export default function TodayPage() {
                 setEditingRoutine(null);
                 setRoutineModalOpen(true);
               }}
-              className="button-xsm transition-surface inline-flex min-h-[34px] items-center gap-1 rounded-full bg-[var(--accent-soft)] px-3 py-1.5 text-[var(--accent)] active:scale-[0.96]"
+              className="button-xsm transition-surface inline-flex min-h-[34px] shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-[var(--accent-soft)] px-2.5 py-1.5 text-[var(--accent)] active:scale-[0.96] min-[360px]:px-3"
             >
               <Plus size={14} strokeWidth={2} />
               <span>Add</span>
@@ -437,7 +444,7 @@ export default function TodayPage() {
                   >
                     <p
                       className={cn(
-                        "title-4 truncate text-[var(--text-primary)]",
+                        "title-4 line-clamp-2 break-words text-[var(--text-primary)]",
                         isDone && "line-through opacity-65",
                         isSkipped && "line-through"
                       )}
@@ -489,8 +496,8 @@ export default function TodayPage() {
 
       {/* Today's Tasks (Separate from Recurring Habits) */}
       <section aria-label="Today's tasks" className="space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="min-w-0">
             <h2 className="title-2 text-[var(--text-primary)]">Today&apos;s tasks</h2>
             <p className="caption-4 text-[var(--text-secondary)]">
               One off study, work, and personal tasks
@@ -502,7 +509,7 @@ export default function TodayPage() {
               setEditingTask(null);
               setTaskModalOpen(true);
             }}
-            className="button-xsm transition-surface inline-flex min-h-[34px] items-center gap-1 rounded-full bg-[var(--accent-soft)] px-3 py-1.5 text-[var(--accent)] active:scale-[0.96]"
+            className="button-xsm transition-surface inline-flex min-h-[34px] shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-[var(--accent-soft)] px-3 py-1.5 text-[var(--accent)] active:scale-[0.96]"
           >
             <Plus size={14} strokeWidth={2} />
             <span>Add task</span>
@@ -562,7 +569,7 @@ export default function TodayPage() {
                   >
                     <p
                       className={cn(
-                        "title-4 truncate text-[var(--text-primary)]",
+                        "title-4 line-clamp-2 break-words text-[var(--text-primary)]",
                         task.completed && "line-through opacity-60"
                       )}
                     >

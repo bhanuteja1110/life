@@ -100,10 +100,10 @@ export function WaterTab() {
   return (
     <div className="space-y-4">
       {/* Main Hydration Progress Card */}
-      <section className="surface-card rounded-3xl p-5">
-        <div className="flex items-center justify-between gap-4">
+      <section className="surface-card rounded-3xl p-4 min-[375px]:p-5">
+        <div className="flex items-center justify-between gap-3 min-[375px]:gap-4">
           <div className="min-w-0 flex-1 space-y-2">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5 min-[375px]:gap-2">
               <span className="caption-3 uppercase tracking-wider text-[var(--water)]">
                 Hydration today
               </span>
@@ -113,7 +113,7 @@ export function WaterTab() {
                   setGoalInput(String(state.settings.waterGoalMl));
                   setGoalSheetOpen(true);
                 }}
-                className="caption-4 rounded-full bg-[var(--bg-surface-subtle)] px-2.5 py-0.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                className="caption-4 whitespace-nowrap rounded-full bg-[var(--bg-surface-subtle)] px-2.5 py-0.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 Edit target
               </button>
@@ -148,13 +148,13 @@ export function WaterTab() {
         </div>
 
         {/* Quick-add buttons */}
-        <div className="mt-5 grid grid-cols-3 gap-2">
+        <div className="mt-5 grid grid-cols-3 gap-1.5 min-[375px]:gap-2">
           {WATER_QUICK_AMOUNTS.map((ml) => (
             <button
               key={ml}
               type="button"
               onClick={() => handleQuickAdd(ml)}
-              className="button-sm font-numeric transition-surface min-h-[44px] rounded-xl border border-[var(--border-subtle)] bg-[var(--water-soft)] px-3 py-2 text-[var(--water)] hover:opacity-90 active:scale-[0.97]"
+              className="button-sm font-numeric transition-surface min-h-[44px] whitespace-nowrap rounded-xl border border-[var(--border-subtle)] bg-[var(--water-soft)] px-1.5 py-2 text-[var(--water)] hover:opacity-90 active:scale-[0.97] min-[375px]:px-3"
             >
               +{ml} ml
             </button>
@@ -172,7 +172,7 @@ export function WaterTab() {
             onChange={(e) => setCustomAmount(e.target.value)}
             placeholder="Custom amount (ml)"
             aria-label="Custom water amount in milliliters"
-            className="body-5 font-numeric min-h-[44px] flex-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface-subtle)] px-3 py-2 text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)]"
+            className="body-3 font-numeric min-h-[44px] min-w-0 flex-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface-subtle)] px-3 py-2 text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)]"
           />
           <button
             type="submit"

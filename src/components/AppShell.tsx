@@ -74,9 +74,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Offline subtle status strip */}
       {isOffline ? (
-        <div className="pt-safe px-4 pt-2">
-          <div className="caption-4 flex items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-[var(--text-secondary)]">
-            <WifiOff size={14} strokeWidth={1.75} />
+        <div className="pt-safe px-safe pt-2">
+          <div className="caption-4 flex items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-center text-[var(--text-secondary)]">
+            <WifiOff size={14} strokeWidth={1.75} className="shrink-0" />
             <span>Offline mode. All changes save locally on this device.</span>
           </div>
         </div>
@@ -84,7 +84,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Active in-app reminder banner */}
       {activeReminder ? (
-        <div className="px-4 pt-3">
+        <div className="px-safe pt-3">
           <div className="surface-elevated animate-sheet-up flex items-center justify-between gap-3 rounded-2xl px-4 py-3">
             <div className="flex min-w-0 items-center gap-3">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
@@ -94,7 +94,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <p className="caption-4 font-numeric text-[var(--accent)]">
                   Reminder · {formatTime12h(activeReminder.time)}
                 </p>
-                <p className="title-4 truncate text-[var(--text-primary)]">
+                <p className="title-4 line-clamp-2 break-words text-[var(--text-primary)]">
                   {activeReminder.title}
                 </p>
               </div>
@@ -117,7 +117,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </Suspense>
 
       {/* Main screen content */}
-      <main id="main-content" className="pb-tabbar pt-safe flex-1 px-4">
+      <main id="main-content" className="pb-tabbar pt-safe px-safe flex-1">
         {children}
       </main>
 
@@ -144,13 +144,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Native-feeling iOS Bottom Tab Dock + Integrated Quick Add (+) */}
       <div
-        className="pointer-events-none fixed right-0 bottom-0 left-0 z-30 mx-auto max-w-[480px] px-3 sm:max-w-[560px]"
-        style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}
+        className="pointer-events-none fixed right-0 bottom-0 left-0 z-30 mx-auto max-w-[480px] sm:max-w-[560px]"
+        style={{
+          paddingBottom: "max(10px, env(safe-area-inset-bottom))",
+          paddingLeft: "max(8px, env(safe-area-inset-left))",
+          paddingRight: "max(8px, env(safe-area-inset-right))",
+        }}
       >
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 min-[360px]:gap-2 min-[360px]:px-1">
           <nav
             aria-label="Primary navigation"
-            className="surface-glass pointer-events-auto grid flex-1 grid-cols-5 items-center rounded-2xl border border-[var(--border-subtle)] px-1 py-1.5 shadow-lg"
+            className="surface-glass pointer-events-auto grid min-w-0 flex-1 grid-cols-5 items-center rounded-2xl border border-[var(--border-subtle)] px-1 py-1.5 shadow-lg"
           >
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
@@ -162,14 +166,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "transition-surface flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 py-1 active:scale-[0.95]",
+                    "transition-surface flex min-h-[44px] min-w-0 flex-col items-center justify-center gap-0.5 overflow-hidden rounded-xl px-0.5 py-1 active:scale-[0.95] min-[360px]:min-h-[46px]",
                     active
                       ? "bg-[var(--accent-soft)] text-[var(--accent)]"
                       : "text-[var(--text-tertiary)] hover:text-[var(--text-secondary)]"
                   )}
                 >
-                  <Icon size={19} strokeWidth={active ? 2.1 : 1.75} />
-                  <span className="title-5">{item.label}</span>
+                  <Icon size={18} strokeWidth={active ? 2.1 : 1.75} className="shrink-0 min-[360px]:h-[19px] min-[360px]:w-[19px]" />
+                  <span className="max-w-full truncate text-[10px] leading-tight font-medium min-[360px]:text-xs min-[360px]:leading-4">
+                    {item.label}
+                  </span>
                 </Link>
               );
             })}
@@ -179,9 +185,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             type="button"
             onClick={() => setQuickAddOpen(true)}
             aria-label="Quick add"
-            className="pointer-events-auto transition-surface flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-2xl bg-[var(--accent)] text-white shadow-lg hover:bg-[var(--accent-hover)] active:scale-[0.95]"
+            className="pointer-events-auto transition-surface flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-2xl bg-[var(--accent)] text-white shadow-lg hover:bg-[var(--accent-hover)] active:scale-[0.95] min-[360px]:h-[56px] min-[360px]:w-[56px]"
           >
-            <Plus size={24} strokeWidth={2.2} />
+            <Plus size={22} strokeWidth={2.2} className="min-[360px]:h-6 min-[360px]:w-6" />
           </button>
         </div>
       </div>

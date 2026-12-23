@@ -158,7 +158,7 @@ export function HabitFormSheet({ open, onClose, initial, onSave }: HabitFormShee
           </div>
 
           {frequency === "weekdays" ? (
-            <div className="mt-3 flex items-center justify-between gap-1.5">
+            <div className="mt-3 grid grid-cols-7 gap-1 min-[375px]:gap-1.5">
               {WEEKDAYS.map((wd) => {
                 const active = selectedDays.includes(wd.value);
                 return (
@@ -169,7 +169,7 @@ export function HabitFormSheet({ open, onClose, initial, onSave }: HabitFormShee
                     aria-pressed={active}
                     aria-label={wd.full}
                     className={cn(
-                      "button-sm transition-surface flex h-10 w-10 items-center justify-center rounded-full border active:scale-[0.96]",
+                      "button-sm transition-surface mx-auto flex aspect-square w-full max-w-[40px] items-center justify-center rounded-full border active:scale-[0.96]",
                       active
                         ? "border-[var(--accent)] bg-[var(--accent)] text-white"
                         : "border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)]"
@@ -220,7 +220,7 @@ export function HabitFormSheet({ open, onClose, initial, onSave }: HabitFormShee
                 type="button"
                 onClick={() => setCategory(cat.value)}
                 className={cn(
-                  "caption-1 transition-surface flex min-h-[38px] items-center gap-2 rounded-xl border px-3 py-2 text-left active:scale-[0.98]",
+                  "caption-1 transition-surface flex min-h-[38px] min-w-0 items-center gap-1.5 rounded-xl border px-2.5 py-2 text-left active:scale-[0.98] max-[359px]:text-xs min-[375px]:gap-2 min-[375px]:px-3",
                   category === cat.value
                     ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--text-primary)]"
                     : "border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)]"

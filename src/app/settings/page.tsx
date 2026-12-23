@@ -191,13 +191,13 @@ export default function SettingsPage() {
       </section>
 
       {/* Personal Profile & Daily Targets */}
-      <section className="surface-card rounded-3xl p-5">
-        <div className="mb-4 flex items-center justify-between gap-2">
+      <section className="surface-card rounded-3xl p-4 min-[375px]:p-5">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <h2 className="title-3 text-[var(--text-primary)]">Personalization & goals</h2>
           <button
             type="button"
             onClick={() => setReopenOnboarding(true)}
-            className="caption-4 text-[var(--accent)]"
+            className="caption-4 whitespace-nowrap text-[var(--accent)]"
           >
             Run setup guide
           </button>
@@ -218,8 +218,8 @@ export default function SettingsPage() {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div>
+          <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
+            <div className="min-w-0">
               <label htmlFor="set-wake" className="title-4 mb-1.5 block text-[var(--text-primary)]">
                 Wake up target
               </label>
@@ -231,7 +231,7 @@ export default function SettingsPage() {
                 className="body-3 font-numeric min-h-[44px] w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface-subtle)] px-3 py-2 text-[var(--text-primary)]"
               />
             </div>
-            <div>
+            <div className="min-w-0">
               <label htmlFor="set-bed" className="title-4 mb-1.5 block text-[var(--text-primary)]">
                 Bedtime target
               </label>
@@ -245,9 +245,9 @@ export default function SettingsPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-2.5">
-            <div>
-              <label htmlFor="set-water" className="caption-1 mb-1.5 block text-[var(--text-primary)]">
+          <div className="grid grid-cols-1 items-end gap-3 min-[360px]:grid-cols-3 min-[360px]:gap-2.5">
+            <div className="min-w-0">
+              <label htmlFor="set-water" className="caption-1 mb-1.5 block whitespace-nowrap text-[var(--text-primary)]">
                 Water (ml)
               </label>
               <input
@@ -259,11 +259,11 @@ export default function SettingsPage() {
                 step={100}
                 value={waterGoal}
                 onChange={(e) => setWaterGoal(e.target.value)}
-                className="body-5 font-numeric min-h-[44px] w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface-subtle)] px-3 py-2 text-[var(--text-primary)]"
+                className="body-3 font-numeric min-h-[44px] w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface-subtle)] px-3 py-2 text-[var(--text-primary)]"
               />
             </div>
-            <div>
-              <label htmlFor="set-walk" className="caption-1 mb-1.5 block text-[var(--text-primary)]">
+            <div className="min-w-0">
+              <label htmlFor="set-walk" className="caption-1 mb-1.5 block whitespace-nowrap text-[var(--text-primary)]">
                 Walk (min)
               </label>
               <input
@@ -274,11 +274,11 @@ export default function SettingsPage() {
                 max={300}
                 value={walkingGoal}
                 onChange={(e) => setWalkingGoal(e.target.value)}
-                className="body-5 font-numeric min-h-[44px] w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface-subtle)] px-3 py-2 text-[var(--text-primary)]"
+                className="body-3 font-numeric min-h-[44px] w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface-subtle)] px-3 py-2 text-[var(--text-primary)]"
               />
             </div>
-            <div>
-              <label htmlFor="set-med" className="caption-1 mb-1.5 block text-[var(--text-primary)]">
+            <div className="min-w-0">
+              <label htmlFor="set-med" className="caption-1 mb-1.5 block whitespace-nowrap text-[var(--text-primary)]">
                 Meditate (m)
               </label>
               <input
@@ -289,12 +289,12 @@ export default function SettingsPage() {
                 max={180}
                 value={meditationGoal}
                 onChange={(e) => setMeditationGoal(e.target.value)}
-                className="body-5 font-numeric min-h-[44px] w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface-subtle)] px-3 py-2 text-[var(--text-primary)]"
+                className="body-3 font-numeric min-h-[44px] w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface-subtle)] px-3 py-2 text-[var(--text-primary)]"
               />
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-3 pt-1">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <span className="title-4 text-[var(--text-primary)]">Week starts on</span>
             <div className="flex gap-1.5">
               {(

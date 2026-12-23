@@ -78,14 +78,14 @@ export function CalendarHistoryTab() {
             <ChevronLeft size={18} strokeWidth={1.75} />
           </button>
 
-          <div className="flex items-center gap-2">
-            <h2 className="title-3 text-[var(--text-primary)]">
+          <div className="flex min-w-0 flex-wrap items-center justify-center gap-1.5 min-[375px]:gap-2">
+            <h2 className="title-3 text-center text-[var(--text-primary)]">
               {formatMonthYear(cursor.year, cursor.monthIndex)}
             </h2>
             <button
               type="button"
               onClick={jumpToToday}
-              className="caption-4 rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[var(--accent)]"
+              className="caption-4 shrink-0 rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[var(--accent)]"
             >
               Today
             </button>
@@ -152,7 +152,7 @@ export function CalendarHistoryTab() {
           })}
         </div>
 
-        <div className="mt-4 flex items-center justify-center gap-4 border-t border-[var(--border-subtle)] pt-3">
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 border-t border-[var(--border-subtle)] pt-3">
           <span className="caption-5 flex items-center gap-1.5 text-[var(--text-tertiary)]">
             <span className="h-2 w-2 rounded-full bg-[var(--accent)]/40" /> Light
           </span>

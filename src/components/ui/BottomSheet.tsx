@@ -65,7 +65,7 @@ export function BottomSheet({
         <div className="flex justify-center pt-3 sm:hidden" aria-hidden="true">
           <div className="h-1 w-10 rounded-full bg-[var(--border-strong)]" />
         </div>
-        <div className="flex items-start justify-between gap-3 px-6 pt-4 pb-3">
+        <div className="flex shrink-0 items-start justify-between gap-3 px-4 pt-4 pb-3 min-[375px]:px-6">
           <div className="min-w-0">
             <h2 className="heading-6 text-[var(--text-primary)]">{title}</h2>
             {subtitle ? (
@@ -82,7 +82,7 @@ export function BottomSheet({
           </button>
         </div>
         <div
-          className="overflow-y-auto px-6"
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 min-[375px]:px-6"
           style={{ paddingBottom: "calc(24px + env(safe-area-inset-bottom))" }}
         >
           {children}

@@ -121,7 +121,7 @@ export function TaskFormSheet({
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Add context or details"
-            className="body-6 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface-subtle)] px-3 py-2 text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)]"
+            className="body-3 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface-subtle)] px-3 py-2 text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)]"
           />
         </div>
 
@@ -146,8 +146,8 @@ export function TaskFormSheet({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          <div>
+        <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
+          <div className="min-w-0">
             <label htmlFor="task-date" className="title-4 mb-1.5 block text-[var(--text-primary)]">
               Date
             </label>

@@ -166,8 +166,8 @@ export function MeditationTab() {
   // Minimal Distraction-Free Full-Screen Timer Overlay
   if (focusMode && typeof document !== "undefined") {
     return createPortal(
-      <div className="fixed inset-0 z-[100] flex flex-col items-center justify-between bg-[var(--bg-canvas)] px-6 py-10 pt-safe pb-safe">
-        <div className="flex w-full max-w-md items-center justify-between">
+      <div className="fixed inset-0 z-[100] flex flex-col items-center justify-between gap-4 overflow-y-auto overscroll-contain bg-[var(--bg-canvas)] px-safe py-5 pt-safe pb-safe min-[480px]:py-8">
+        <div className="flex w-full max-w-md shrink-0 items-center justify-between">
           <span className="caption-3 text-[var(--text-secondary)]">Meditation</span>
           <button
             type="button"
@@ -179,23 +179,24 @@ export function MeditationTab() {
           </button>
         </div>
 
-        <div className="flex flex-col items-center">
+        <div className="flex shrink-0 flex-col items-center">
           <ProgressRing
             value={progressPercent}
-            size={240}
+            size={212}
             strokeWidth={8}
+            className="max-h-[46dvh] max-w-[46dvh]"
             color="var(--meditation)"
           >
-            <span className="heading-2 font-numeric text-[var(--text-primary)]">
+            <span className="heading-3 font-numeric text-[var(--text-primary)]">
               {formatTimerClock(remainingSeconds)}
             </span>
-            <span className="caption-4 mt-2 text-[var(--text-tertiary)]">
+            <span className="caption-4 mt-1.5 text-[var(--text-tertiary)]">
               {status === "running" ? "In session" : "Paused"}
             </span>
           </ProgressRing>
         </div>
 
-        <div className="flex w-full max-w-xs items-center justify-center gap-3">
+        <div className="flex w-full max-w-xs shrink-0 items-center justify-center gap-3">
           {status === "running" ? (
             <button
               type="button"
@@ -233,7 +234,7 @@ export function MeditationTab() {
   return (
     <div className="space-y-4">
       {/* Main Minimal Timer Card */}
-      <section className="surface-card flex flex-col items-center rounded-3xl p-6 text-center">
+      <section className="surface-card flex flex-col items-center rounded-3xl p-4 text-center min-[375px]:p-6">
         <div className="flex w-full items-center justify-between">
           <span className="caption-3 uppercase tracking-wider text-[var(--meditation)]">
             Timer
@@ -279,14 +280,14 @@ export function MeditationTab() {
         {/* Duration presets when idle or completed */}
         {status === "idle" || status === "completed" ? (
           <div className="mb-5 w-full space-y-3">
-            <div className="grid grid-cols-6 gap-1.5">
+            <div className="grid grid-cols-3 gap-1.5 min-[360px]:grid-cols-6">
               {MEDITATION_PRESETS.map((mins) => (
                 <button
                   key={mins}
                   type="button"
                   onClick={() => selectPreset(mins)}
                   className={cn(
-                    "button-sm font-numeric transition-surface min-h-[38px] rounded-xl border active:scale-[0.96]",
+                    "button-sm font-numeric transition-surface min-h-[40px] rounded-xl border active:scale-[0.96]",
                     selectedMinutes === mins
                       ? "border-[var(--meditation)] bg-[var(--meditation-soft)] text-[var(--meditation)]"
                       : "border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)]"
@@ -306,11 +307,11 @@ export function MeditationTab() {
                 onChange={(e) => setCustomMinInput(e.target.value)}
                 placeholder="Custom min (1 to 120)"
                 aria-label="Custom meditation minutes"
-                className="caption-1 font-numeric min-h-[40px] flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 py-1.5 text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)]"
+                className="body-3 font-numeric min-h-[44px] min-w-0 flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 py-1.5 text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)]"
               />
               <button
                 type="submit"
-                className="button-xsm min-h-[40px] rounded-xl bg-[var(--bg-surface-subtle)] px-3 text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]"
+                className="button-sm min-h-[44px] shrink-0 rounded-xl bg-[var(--bg-surface-subtle)] px-4 text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]"
               >
                 Set
               </button>

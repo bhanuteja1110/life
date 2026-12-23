@@ -43,13 +43,13 @@ export function SegmentedControl<T extends string>({
             aria-selected={active}
             onClick={() => onChange(opt.value)}
             className={cn(
-              "button-sm transition-surface min-h-[36px] rounded-lg px-2 py-2 text-center active:scale-[0.98]",
+              "button-sm transition-surface min-h-[36px] min-w-0 rounded-lg px-1 py-2 text-center active:scale-[0.98] max-[359px]:text-xs min-[375px]:px-2",
               active
                 ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs"
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             )}
           >
-            <span className="truncate">{opt.label}</span>
+            <span className="block truncate">{opt.label}</span>
           </button>
         );
       })}

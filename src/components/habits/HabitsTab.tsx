@@ -143,7 +143,7 @@ export function HabitsTab() {
           {habitRows.map(({ habit, stats }) => {
             const expanded = expandedId === habit.id;
             return (
-              <article key={habit.id} className="surface-card rounded-2xl p-4">
+              <article key={habit.id} className="surface-card rounded-2xl p-3.5 min-[375px]:p-4">
                 <div className="flex items-start gap-3">
                   <button
                     type="button"
@@ -166,7 +166,7 @@ export function HabitsTab() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <h3 className="title-3 truncate text-[var(--text-primary)]">
+                        <h3 className="title-3 line-clamp-2 break-words text-[var(--text-primary)]">
                           {habit.title}
                         </h3>
                         <p className="caption-5 text-[var(--text-secondary)]">
@@ -186,7 +186,7 @@ export function HabitsTab() {
                     </div>
 
                     {/* Key metrics row */}
-                    <div className="mt-3 flex flex-wrap items-center gap-3">
+                    <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1">
                       <span className="caption-4 font-numeric inline-flex items-center gap-1 text-[var(--text-primary)]">
                         <Flame size={14} strokeWidth={1.75} className="text-[var(--warning)]" />
                         {stats.currentStreak} {stats.streakUnit === "weeks" ? "wk" : "d"} streak
@@ -202,108 +202,108 @@ export function HabitsTab() {
                         30d {stats.monthlyRate}%
                       </span>
                     </div>
-
-                    {/* Interactive 7-day dot strip */}
-                    <div className="mt-3 grid grid-cols-7 gap-1.5">
-                      {stats.recent7Days.map((day) => {
-                        const wd = WEEKDAYS[getWeekday(day.dateKey)];
-                        const isToday = day.dateKey === todayKey;
-                        return (
-                          <button
-                            key={day.dateKey}
-                            type="button"
-                            onClick={() => toggleHabitForDate(habit, day.dateKey)}
-                            title={`${formatDateShort(day.dateKey)} — tap to toggle`}
-                            aria-label={`${habit.title} on ${formatDateShort(day.dateKey)}: ${
-                              day.completed ? "completed" : "not completed"
-                            }`}
-                            className="flex flex-col items-center gap-1 py-1 active:scale-[0.94]"
-                          >
-                            <span
-                              className={cn(
-                                "caption-5",
-                                isToday
-                                  ? "font-semibold text-[var(--accent)]"
-                                  : "text-[var(--text-tertiary)]"
-                              )}
-                            >
-                              {wd.letter}
-                            </span>
-                            <span
-                              className={cn(
-                                "transition-surface flex h-7 w-7 items-center justify-center rounded-lg border",
-                                day.completed
-                                  ? "border-[var(--activity)] bg-[var(--activity)] text-white"
-                                  : day.scheduled
-                                    ? "border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]"
-                                    : "border-transparent bg-[var(--bg-surface-subtle)]/40 opacity-50"
-                              )}
-                            >
-                              {day.completed ? <Check size={13} strokeWidth={2.5} /> : null}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    {/* Expanded 30-day history & actions */}
-                    {expanded ? (
-                      <div className="mt-4 space-y-3 border-t border-[var(--border-subtle)] pt-3">
-                        <div className="flex items-center justify-between">
-                          <span className="caption-3 text-[var(--text-secondary)]">
-                            Last 30 days ({stats.monthlyCompleted} completions)
-                          </span>
-                          <span className="caption-5 text-[var(--text-tertiary)]">
-                            Total recorded: {stats.totalCompletions}
-                          </span>
-                        </div>
-                        <div className="grid grid-cols-10 gap-1.5">
-                          {stats.recent30Days.map((d) => (
-                            <button
-                              key={d.dateKey}
-                              type="button"
-                              onClick={() => toggleHabitForDate(habit, d.dateKey)}
-                              title={formatDateShort(d.dateKey)}
-                              aria-label={`${formatDateShort(d.dateKey)} ${
-                                d.completed ? "completed" : "not completed"
-                              }`}
-                              className={cn(
-                                "h-6 rounded-md transition-surface active:scale-[0.92]",
-                                d.completed
-                                  ? "bg-[var(--activity)]"
-                                  : "bg-[var(--bg-surface-subtle)]"
-                              )}
-                            />
-                          ))}
-                        </div>
-                        <p className="caption-5 text-[var(--text-tertiary)]">
-                          Missing a day never erases your past completions or personal best.
-                        </p>
-                        <div className="flex items-center justify-end gap-2 pt-1">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setEditingHabit(habit);
-                              setFormOpen(true);
-                            }}
-                            className="button-xsm transition-surface inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-[var(--bg-surface-subtle)] px-3 py-1.5 text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]"
-                          >
-                            <Pencil size={13} strokeWidth={1.75} />
-                            <span>Edit</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setDeleteTarget(habit)}
-                            className="button-xsm transition-surface inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-[var(--danger-soft)] px-3 py-1.5 text-[var(--danger)]"
-                          >
-                            <Trash2 size={13} strokeWidth={1.75} />
-                            <span>Delete</span>
-                          </button>
-                        </div>
-                      </div>
-                    ) : null}
                   </div>
                 </div>
+
+                {/* Full-width interactive 7-day dot strip for comfortable tapping on 320px+ */}
+                <div className="mt-3 grid grid-cols-7 gap-1 min-[375px]:gap-1.5">
+                  {stats.recent7Days.map((day) => {
+                    const wd = WEEKDAYS[getWeekday(day.dateKey)];
+                    const isToday = day.dateKey === todayKey;
+                    return (
+                      <button
+                        key={day.dateKey}
+                        type="button"
+                        onClick={() => toggleHabitForDate(habit, day.dateKey)}
+                        title={`${formatDateShort(day.dateKey)} — tap to toggle`}
+                        aria-label={`${habit.title} on ${formatDateShort(day.dateKey)}: ${
+                          day.completed ? "completed" : "not completed"
+                        }`}
+                        className="flex flex-col items-center gap-1 py-1 active:scale-[0.94]"
+                      >
+                        <span
+                          className={cn(
+                            "caption-5",
+                            isToday
+                              ? "font-semibold text-[var(--accent)]"
+                              : "text-[var(--text-tertiary)]"
+                          )}
+                        >
+                          {wd.letter}
+                        </span>
+                        <span
+                          className={cn(
+                            "transition-surface flex aspect-square w-full max-w-[30px] items-center justify-center rounded-lg border",
+                            day.completed
+                              ? "border-[var(--activity)] bg-[var(--activity)] text-white"
+                              : day.scheduled
+                                ? "border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]"
+                                : "border-transparent bg-[var(--bg-surface-subtle)]/40 opacity-50"
+                          )}
+                        >
+                          {day.completed ? <Check size={13} strokeWidth={2.5} /> : null}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Expanded 30-day history & actions */}
+                {expanded ? (
+                  <div className="mt-4 space-y-3 border-t border-[var(--border-subtle)] pt-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="caption-3 text-[var(--text-secondary)]">
+                        Last 30 days ({stats.monthlyCompleted} completions)
+                      </span>
+                      <span className="caption-5 text-[var(--text-tertiary)]">
+                        Total recorded: {stats.totalCompletions}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-10 gap-1 min-[375px]:gap-1.5">
+                      {stats.recent30Days.map((d) => (
+                        <button
+                          key={d.dateKey}
+                          type="button"
+                          onClick={() => toggleHabitForDate(habit, d.dateKey)}
+                          title={formatDateShort(d.dateKey)}
+                          aria-label={`${formatDateShort(d.dateKey)} ${
+                            d.completed ? "completed" : "not completed"
+                          }`}
+                          className={cn(
+                            "h-6 rounded-md transition-surface active:scale-[0.92]",
+                            d.completed
+                              ? "bg-[var(--activity)]"
+                              : "bg-[var(--bg-surface-subtle)]"
+                          )}
+                        />
+                      ))}
+                    </div>
+                    <p className="caption-5 text-[var(--text-tertiary)]">
+                      Missing a day never erases your past completions or personal best.
+                    </p>
+                    <div className="flex items-center justify-end gap-2 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingHabit(habit);
+                          setFormOpen(true);
+                        }}
+                        className="button-xsm transition-surface inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-[var(--bg-surface-subtle)] px-3 py-1.5 text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]"
+                      >
+                        <Pencil size={13} strokeWidth={1.75} />
+                        <span>Edit</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDeleteTarget(habit)}
+                        className="button-xsm transition-surface inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-[var(--danger-soft)] px-3 py-1.5 text-[var(--danger)]"
+                      >
+                        <Trash2 size={13} strokeWidth={1.75} />
+                        <span>Delete</span>
+                      </button>
+                    </div>
+                  </div>
+                ) : null}
               </article>
             );
           })}

@@ -191,8 +191,8 @@ export function ActivityFormSheet({
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          <div>
+        <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
+          <div className="min-w-0">
             <label htmlFor="act-duration" className="title-4 mb-1.5 block text-[var(--text-primary)]">
               Duration (min)
             </label>
@@ -208,7 +208,7 @@ export function ActivityFormSheet({
               required
             />
           </div>
-          <div>
+          <div className="min-w-0">
             <label htmlFor="act-date" className="title-4 mb-1.5 block text-[var(--text-primary)]">
               Activity date
             </label>

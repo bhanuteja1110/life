@@ -60,7 +60,7 @@ export function TasksTab() {
       </div>
 
       {/* Scope chips */}
-      <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1">
+      <div className="no-scrollbar scroll-fade-x flex items-center gap-1.5 overflow-x-auto pr-5 pb-1">
         {(
           [
             { value: "today", label: "Today" },
@@ -86,7 +86,7 @@ export function TasksTab() {
       </div>
 
       {/* Category filter */}
-      <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto">
+      <div className="no-scrollbar scroll-fade-x flex items-center gap-1.5 overflow-x-auto pr-5">
         <button
           type="button"
           onClick={() => setCategoryFilter("all")}
@@ -159,7 +159,7 @@ export function TasksTab() {
                 <div className="min-w-0 flex-1">
                   <p
                     className={cn(
-                      "title-4 text-[var(--text-primary)]",
+                      "title-4 line-clamp-2 break-words text-[var(--text-primary)]",
                       task.completed && "line-through opacity-60"
                     )}
                   >

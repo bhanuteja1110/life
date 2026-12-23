@@ -442,7 +442,7 @@ export default function NotificationsPage() {
       ) : null}
 
       {/* Pre-Permission Value Explanation & Primary Controls Card */}
-      <section className="surface-card space-y-4 rounded-3xl p-5">
+      <section className="surface-card space-y-4 rounded-3xl p-4 min-[375px]:p-5">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)]">
@@ -543,12 +543,12 @@ export default function NotificationsPage() {
             </button>
           ) : (
             <div className="space-y-2.5">
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2">
                 <button
                   type="button"
                   onClick={handleSendTest}
                   disabled={actionBusy !== null}
-                  className="button-sm transition-surface inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3 py-2 text-white hover:bg-[var(--accent-hover)] active:scale-[0.98] disabled:opacity-50"
+                  className="button-sm transition-surface inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[var(--accent)] px-3 py-2 text-white hover:bg-[var(--accent-hover)] active:scale-[0.98] disabled:opacity-50"
                 >
                   <Send size={15} strokeWidth={2} />
                   <span>{actionBusy === "test" ? "Sending..." : "Test Notification"}</span>
@@ -603,8 +603,8 @@ export default function NotificationsPage() {
 
       {/* Smart Reminder Schedules */}
       <section className="space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="min-w-0">
             <h2 className="title-2 text-[var(--text-primary)]">Scheduled reminders</h2>
             <p className="caption-4 text-[var(--text-secondary)]">
               Synced automatically in your local timezone
@@ -663,58 +663,63 @@ export default function NotificationsPage() {
                 <div
                   key={rem.id}
                   className={cn(
-                    "flex items-start justify-between gap-3 px-4 py-3.5",
+                    "space-y-2.5 px-3.5 py-3.5 min-[375px]:px-4",
                     !rem.enabled && "opacity-60"
                   )}
                 >
-                  <div className="flex min-w-0 items-start gap-3">
-                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)]">
-                      <ReminderCategoryIcon category={rem.category} size={17} />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="title-4 font-numeric text-[var(--text-primary)]">
-                          {formatTime12h(rem.time)}
-                        </span>
-                        <span className="title-4 truncate text-[var(--text-primary)]">
-                          {rem.title}
-                        </span>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex min-w-0 flex-1 items-start gap-3">
+                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)]">
+                        <ReminderCategoryIcon category={rem.category} size={17} />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                          <span className="title-4 font-numeric shrink-0 text-[var(--text-primary)]">
+                            {formatTime12h(rem.time)}
+                          </span>
+                          <span className="title-4 line-clamp-2 break-words text-[var(--text-primary)]">
+                            {rem.title}
+                          </span>
+                        </div>
+                        {rem.message && rem.message !== rem.title ? (
+                          <p className="caption-2 mt-0.5 break-words text-[var(--text-secondary)]">
+                            {rem.message}
+                          </p>
+                        ) : null}
                       </div>
-                      {rem.message && rem.message !== rem.title ? (
-                        <p className="caption-2 mt-0.5 text-[var(--text-secondary)]">
-                          {rem.message}
-                        </p>
-                      ) : null}
-                      <p className="caption-5 mt-1 text-[var(--text-tertiary)]">
-                        {rem.days.length === 7
-                          ? "Daily"
-                          : rem.days.map((d) => WEEKDAYS[d].short).join(", ")}
-                      </p>
                     </div>
-                  </div>
 
-                  <div className="flex shrink-0 items-center gap-1.5">
                     <Toggle
                       checked={rem.enabled}
                       onChange={(enabled) => updateReminder({ ...rem, enabled })}
                       label={`Toggle ${rem.title}`}
                     />
-                    <button
-                      type="button"
-                      onClick={() => openEditReminder(rem)}
-                      aria-label={`Edit ${rem.title}`}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-surface-subtle)]"
-                    >
-                      <Pencil size={15} strokeWidth={1.75} />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setDeleteTarget(rem)}
-                      aria-label={`Delete ${rem.title}`}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--danger)] hover:bg-[var(--danger-soft)]"
-                    >
-                      <Trash2 size={15} strokeWidth={1.75} />
-                    </button>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 pl-12">
+                    <p className="caption-5 text-[var(--text-tertiary)]">
+                      {rem.days.length === 7
+                        ? "Daily"
+                        : rem.days.map((d) => WEEKDAYS[d].short).join(", ")}
+                    </p>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => openEditReminder(rem)}
+                        aria-label={`Edit ${rem.title}`}
+                        className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-surface-subtle)]"
+                      >
+                        <Pencil size={15} strokeWidth={1.75} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDeleteTarget(rem)}
+                        aria-label={`Delete ${rem.title}`}
+                        className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--danger)] hover:bg-[var(--danger-soft)]"
+                      >
+                        <Trash2 size={15} strokeWidth={1.75} />
+                      </button>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -795,7 +800,7 @@ export default function NotificationsPage() {
                   type="button"
                   onClick={() => handleCategoryPick(cat.value)}
                   className={cn(
-                    "caption-1 transition-surface flex min-h-[38px] items-center gap-2 rounded-xl border px-3 py-1.5 text-left active:scale-[0.98]",
+                    "caption-1 transition-surface flex min-h-[38px] min-w-0 items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-left active:scale-[0.98] max-[359px]:text-xs min-[375px]:gap-2 min-[375px]:px-3",
                     remCategory === cat.value
                       ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                       : "border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)]"
@@ -839,8 +844,8 @@ export default function NotificationsPage() {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div>
+          <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
+            <div className="min-w-0">
               <label htmlFor="push-rem-time" className="title-4 mb-1.5 block text-[var(--text-primary)]">
                 Time
               </label>
@@ -878,7 +883,7 @@ export default function NotificationsPage() {
 
           <div>
             <span className="title-4 mb-2 block text-[var(--text-primary)]">Repeating weekdays</span>
-            <div className="flex items-center justify-between gap-1.5">
+            <div className="grid grid-cols-7 gap-1 min-[375px]:gap-1.5">
               {WEEKDAYS.map((wd) => {
                 const active = remDays.includes(wd.value);
                 return (
@@ -895,7 +900,7 @@ export default function NotificationsPage() {
                     aria-label={wd.full}
                     aria-pressed={active}
                     className={cn(
-                      "button-sm flex h-10 w-10 items-center justify-center rounded-full border",
+                      "button-sm mx-auto flex aspect-square w-full max-w-[40px] items-center justify-center rounded-full border",
                       active
                         ? "border-[var(--accent)] bg-[var(--accent)] text-white"
                         : "border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)]"
@@ -918,7 +923,7 @@ export default function NotificationsPage() {
                 id="push-rem-link"
                 value={remLinkedValue}
                 onChange={(e) => setRemLinkedValue(e.target.value)}
-                className="body-5 min-h-[44px] w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface-subtle)] px-3 py-2 text-[var(--text-primary)]"
+                className="body-3 min-h-[44px] w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface-subtle)] px-3 py-2 text-[var(--text-primary)]"
               >
                 <option value="">Open category section automatically</option>
                 {state.routines.length > 0 ? (

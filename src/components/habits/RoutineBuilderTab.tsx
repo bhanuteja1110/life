@@ -168,7 +168,7 @@ export function RoutineBuilderTab() {
       </div>
 
       {/* Day & Schedule Filter Strip */}
-      <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1">
+      <div className="no-scrollbar scroll-fade-x flex items-center gap-1.5 overflow-x-auto pr-5 pb-1">
         {filterChips.map((chip) => {
           const active = dayFilter === chip.value;
           return (
@@ -256,7 +256,7 @@ export function RoutineBuilderTab() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <h3 className="title-4 truncate text-[var(--text-primary)]">
+                        <h3 className="title-4 line-clamp-2 break-words text-[var(--text-primary)]">
                           {routine.title}
                         </h3>
                         <p className="caption-4 font-numeric mt-0.5 text-[var(--text-secondary)]">

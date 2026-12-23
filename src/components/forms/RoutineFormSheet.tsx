@@ -163,8 +163,8 @@ export function RoutineFormSheet({
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          <div>
+        <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
+          <div className="min-w-0">
             <label htmlFor="routine-time" className="title-4 mb-1.5 block text-[var(--text-primary)]">
               Start time
             </label>
@@ -209,7 +209,7 @@ export function RoutineFormSheet({
                   type="button"
                   onClick={() => setCategory(cat.value)}
                   className={cn(
-                    "caption-1 transition-surface flex min-h-[40px] items-center gap-2 rounded-xl border px-3 py-2 text-left active:scale-[0.98]",
+                    "caption-1 transition-surface flex min-h-[40px] min-w-0 items-center gap-1.5 rounded-xl border px-2.5 py-2 text-left active:scale-[0.98] max-[359px]:text-xs min-[375px]:gap-2 min-[375px]:px-3",
                     selected
                       ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--text-primary)]"
                       : "border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -250,7 +250,7 @@ export function RoutineFormSheet({
           </div>
 
           {repeatType === "custom" ? (
-            <div className="mt-3 flex items-center justify-between gap-1.5">
+            <div className="mt-3 grid grid-cols-7 gap-1 min-[375px]:gap-1.5">
               {WEEKDAYS.map((wd) => {
                 const active = customDays.includes(wd.value);
                 return (
@@ -261,7 +261,7 @@ export function RoutineFormSheet({
                     aria-pressed={active}
                     aria-label={wd.full}
                     className={cn(
-                      "button-sm transition-surface flex h-10 w-10 items-center justify-center rounded-full border active:scale-[0.96]",
+                      "button-sm transition-surface mx-auto flex aspect-square w-full max-w-[40px] items-center justify-center rounded-full border active:scale-[0.96]",
                       active
                         ? "border-[var(--accent)] bg-[var(--accent)] text-white"
                         : "border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)]"
@@ -300,7 +300,7 @@ export function RoutineFormSheet({
                 type="time"
                 value={reminderTime}
                 onChange={(e) => setReminderTime(e.target.value)}
-                className="body-5 font-numeric min-h-[40px] w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-[var(--text-primary)]"
+                className="body-3 font-numeric min-h-[44px] w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-[var(--text-primary)]"
               />
             </div>
           ) : null}

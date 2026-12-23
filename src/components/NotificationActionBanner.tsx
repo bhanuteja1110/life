@@ -139,7 +139,7 @@ export function NotificationActionBanner() {
   else if (prompt.category === "water") actionLabel = "+250 ml water";
 
   return (
-    <div className="px-4 pt-3">
+    <div className="px-safe pt-3">
       <div className="surface-elevated animate-sheet-up rounded-2xl border-[var(--accent)] p-4">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-start gap-3">
